@@ -10,22 +10,16 @@ external_components:
 
 light:
   - platform: lt_hbridge
-    name: "Kerstboom"
+    name: "Your Device Name"
+    id: your_device_id    
     icon: mdi:string-lights
     default_transition_length: 0.85s
     pin_a: P24     # warm wit (PWM4); P24 en P26 zitten allebei in PWM-groep G2 -> component gebruikt groepsmodus
     pin_b: P26
     # gamma_correct: 1.0
     # constant_brightness: true
-    id: kerstboom
 # Optional to turn on the green light behind the physical switch on the smart plug
-    on_turn_on:
-      - globals.set:
-          id: laatste_lamp_staat
-          value: 'true'      
-      - light.turn_on: groene_status_led
-    on_turn_off:
-      - globals.set:
-          id: laatste_lamp_staat
-          value: 'false'      
-      - light.turn_off: groene_status_led
+    on_turn_on:     
+      - light.turn_on: green_led_id
+    on_turn_off:     
+      - light.turn_off: green_led_id
